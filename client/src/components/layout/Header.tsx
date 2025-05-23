@@ -45,9 +45,9 @@ export const Header = () => {
           <Link href="/">
             <div className="flex items-center cursor-pointer">
               <img 
-                src="https://i.ibb.co/3WHxhT5/horizon-travel-logo.jpg" 
+                src="https://images.unsplash.com/photo-1533069503512-3de0b7c6f8a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" 
                 alt="Horizon Logo" 
-                className="h-10 w-10 rounded mr-2"
+                className="h-10 w-10 rounded-full mr-2"
               />
               <span className="font-bold text-xl text-neutral">
                 {t("common.appName")}
