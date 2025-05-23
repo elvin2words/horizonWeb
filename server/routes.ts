@@ -5,8 +5,10 @@ import {
   insertUserSchema, 
   insertHotelSchema, 
   insertActivitySchema, 
+  insertFlightSchema,
   insertBookingSchema,
-  insertItinerarySchema
+  insertItinerarySchema,
+  insertSuggestionSchema
 } from "@shared/schema";
 import { z } from "zod";
 
@@ -359,6 +361,158 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(safetyInfo);
     } catch (error) {
       res.status(500).json({ message: 'Failed to get safety information' });
+    }
+  });
+
+  // Flight routes
+  app.get('/api/flights', async (req: Request, res: Response) => {
+    try {
+      let flights;
+      
+      if (req.query.search === 'true') {
+        // Search with optional filters
+        const origin = req.query.origin as string;
+        const destination = req.query.destination as string;
+        const departureDateStr = req.query.departureDate as string;
+        
+        let departureDate: Date | undefined;
+        if (departureDateStr) {
+          departureDate = new Date(departureDateStr);
+        }
+        
+        flights = await storage.searchFlights(origin, destination, departureDate);
+      } else {
+        flights = await storage.getFlights();
+      }
+      
+      res.json(flights);
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to get flights' });
+    }
+  });
+
+  app.get('/api/flights/:id', async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const flight = await storage.getFlight(id);
+      if (!flight) {
+        res.status(404).json({ message: 'Flight not found' });
+        return;
+      }
+      res.json(flight);
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to get flight' });
+    }
+  });
+
+  app.post('/api/flights', async (req: Request, res: Response) => {
+    try {
+      const flightData = insertFlightSchema.parse(req.body);
+      const flight = await storage.createFlight(flightData);
+      res.status(201).json(flight);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: 'Invalid flight data', errors: error.errors });
+      } else {
+        res.status(500).json({ message: 'Failed to create flight' });
+      }
+    }
+  });
+
+  app.put('/api/flights/:id', async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const flightData = req.body;
+      const flight = await storage.updateFlight(id, flightData);
+      if (!flight) {
+        res.status(404).json({ message: 'Flight not found' });
+        return;
+      }
+      res.json(flight);
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to update flight' });
+    }
+  });
+
+  app.delete('/api/flights/:id', async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const success = await storage.deleteFlight(id);
+      if (!success) {
+        res.status(404).json({ message: 'Flight not found' });
+        return;
+      }
+      res.status(204).end();
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to delete flight' });
+    }
+  });
+
+  // User suggestions routes
+  app.get('/api/suggestions', async (req: Request, res: Response) => {
+    try {
+      const userId = req.query.userId ? parseInt(req.query.userId as string) : undefined;
+      const featured = req.query.featured === 'true';
+      
+      let suggestions;
+      if (userId) {
+        suggestions = await storage.getUserSuggestions(userId);
+      } else if (featured) {
+        suggestions = await storage.getFeaturedSuggestions();
+      } else {
+        suggestions = await storage.getSuggestions();
+      }
+      
+      res.json(suggestions);
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to get suggestions' });
+    }
+  });
+
+  app.get('/api/suggestions/:id', async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const suggestion = await storage.getSuggestion(id);
+      if (!suggestion) {
+        res.status(404).json({ message: 'Suggestion not found' });
+        return;
+      }
+      res.json(suggestion);
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to get suggestion' });
+    }
+  });
+
+  app.post('/api/suggestions', async (req: Request, res: Response) => {
+    try {
+      const suggestionData = insertSuggestionSchema.parse(req.body);
+      const suggestion = await storage.createSuggestion(suggestionData);
+      res.status(201).json(suggestion);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: 'Invalid suggestion data', errors: error.errors });
+      } else {
+        res.status(500).json({ message: 'Failed to create suggestion' });
+      }
+    }
+  });
+
+  app.patch('/api/suggestions/:id/status', async (req: Request, res: Response) => {
+    try {
+      const id = parseInt(req.params.id);
+      const { status } = req.body;
+      if (!status) {
+        res.status(400).json({ message: 'Status is required' });
+        return;
+      }
+      const suggestion = await storage.updateSuggestionStatus(id, status);
+      if (!suggestion) {
+        res.status(404).json({ message: 'Suggestion not found' });
+        return;
+      }
+      res.json(suggestion);
+    } catch (error) {
+      res.status(500).json({ message: 'Failed to update suggestion status' });
     }
   });
 

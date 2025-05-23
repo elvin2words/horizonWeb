@@ -102,6 +102,13 @@ export const Header = () => {
               </Link>
             </li>
             <li className="py-2 border-b">
+              <Link href="/flights">
+                <div className="block cursor-pointer">
+                  {t("common.flights")}
+                </div>
+              </Link>
+            </li>
+            <li className="py-2 border-b">
               <Link href="/maps">
                 <div className="block cursor-pointer">
                   {t("common.maps")}
@@ -115,10 +122,17 @@ export const Header = () => {
                 </div>
               </Link>
             </li>
-            <li className="py-2">
+            <li className="py-2 border-b">
               <Link href="/safety">
                 <div className="block cursor-pointer">
                   {t("common.safety")}
+                </div>
+              </Link>
+            </li>
+            <li className="py-2">
+              <Link href="/suggestions">
+                <div className="block cursor-pointer">
+                  {t("common.suggestions")}
                 </div>
               </Link>
             </li>

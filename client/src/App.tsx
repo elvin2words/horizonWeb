@@ -12,6 +12,8 @@ import Maps from "@/pages/maps";
 import Safety from "@/pages/safety";
 import Itinerary from "@/pages/itinerary";
 import PartnerDashboard from "@/pages/partner-dashboard";
+import Flights from "@/pages/flights";
+import Suggestions from "@/pages/suggestions";
 import { useEffect } from "react";
 
 function Router() {
@@ -19,9 +21,11 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/bookings" component={Bookings} />
+      <Route path="/flights" component={Flights} />
       <Route path="/maps" component={Maps} />
       <Route path="/safety" component={Safety} />
       <Route path="/itinerary" component={Itinerary} />
+      <Route path="/suggestions" component={Suggestions} />
       <Route path="/partner" component={PartnerDashboard} />
       <Route component={NotFound} />
     </Switch>
