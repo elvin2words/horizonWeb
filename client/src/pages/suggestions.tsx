@@ -40,7 +40,7 @@ import {
 } from 'lucide-react';
 import { queryClient, apiRequest } from '@/lib/queryClient';
 import { Suggestion } from '@shared/schema';
-import { Toast, useToast } from '@/hooks/use-toast';
+import { useToast } from '@/hooks/use-toast';
 
 // Define the suggestion form schema
 const suggestionSchema = z.object({
@@ -102,13 +102,7 @@ export default function SuggestionsPage() {
   // Mutation to create a new suggestion
   const createSuggestion = useMutation({
     mutationFn: async (data: SuggestionFormValues) => {
-      const response = await apiRequest('/api/suggestions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
+      const response = await apiRequest('/api/suggestions', 'POST', data);
       return response;
     },
     onSuccess: () => {

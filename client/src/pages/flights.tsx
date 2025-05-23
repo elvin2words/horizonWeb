@@ -140,13 +140,7 @@ export default function FlightsPage() {
   // Handle booking form submission
   const onBookingSubmit = async (data: BookingFormValues) => {
     try {
-      const response = await apiRequest('/api/bookings', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
+      const response = await apiRequest('/api/bookings', 'POST', data);
       
       // Invalidate relevant queries
       queryClient.invalidateQueries({ queryKey: ['/api/bookings'] });
@@ -163,9 +157,10 @@ export default function FlightsPage() {
     }
   };
 
-  // Function to format flight duration
-  const formatFlightDuration = (flight: Flight) => {
-    return language === 'zh' ? flight.durationChinese : flight.duration;
+  // Function to format flight time
+  const formatFlightTime = (flight: Flight) => {
+    // Format the flight time based on departure and arrival time
+    return `${flight.departureTime} - ${flight.arrivalTime}`;
   };
 
   return (
@@ -340,14 +335,14 @@ export default function FlightsPage() {
                                 
                                 <div className="flex flex-col items-center mx-4">
                                   <div className="text-xs text-muted-foreground">
-                                    {formatFlightDuration(flight)}
+                                    {formatFlightTime(flight)}
                                   </div>
                                   <div className="relative w-32">
                                     <div className="border-t border-dashed my-2"></div>
                                     <ArrowRight className="absolute top-0 right-0 w-4 h-4 -mt-1.5" />
                                   </div>
                                   <div className="text-xs">
-                                    {language === 'zh' ? flight.classChinese : flight.class}
+                                    {flight.class}
                                   </div>
                                 </div>
                                 
@@ -437,7 +432,7 @@ export default function FlightsPage() {
                       </div>
                       <div>
                         <div className="text-sm text-muted-foreground">{t('Class')}</div>
-                        <div>{language === 'zh' ? selectedFlight.classChinese : selectedFlight.class}</div>
+                        <div>{selectedFlight.class}</div>
                       </div>
                       <div>
                         <div className="text-sm text-muted-foreground">{t('Passengers')}</div>
