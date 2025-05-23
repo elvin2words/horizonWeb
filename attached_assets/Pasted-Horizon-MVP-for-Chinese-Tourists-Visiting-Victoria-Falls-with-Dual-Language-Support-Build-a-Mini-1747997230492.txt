@@ -1,0 +1,74 @@
+Horizon: MVP for Chinese Tourists Visiting Victoria Falls (with Dual Language Support)
+Build a Minimum Viable Product (MVP) for a travel app designed specifically for Chinese tourists visiting Victoria Falls, Zimbabwe. Horizon is a progressive web app (PWA) designed to provide a seamless travel experience for Chinese tourists visiting Victoria Falls, Zimbabwe, with full support for both Mandarin and English. The app will default to English but allow users to easily switch to Mandarin, ensuring broad accessibility while maintaining a culturally resonant experience.
+Core Features
+
+Booking System
+
+Book flights, hotels, and curated activities directly through the app.
+Initial partnerships with 5 hotels and 3 tour operators in Victoria Falls.
+
+
+Offline Maps
+
+Downloadable maps for offline navigation in Victoria Falls and nearby areas.
+
+
+Safety Information
+
+Emergency contacts, safety tips, and local medical facilities, accessible offline.
+Include a dedicated section for this.
+
+
+Payment Integration
+
+Alipay and/or WeChat Pay for seamless, familiar payments.
+
+
+Basic Itinerary Planner
+
+Allow users to select from a list of curated activities and generate a simple daily schedule to enhance trip planning.
+
+
+Social Sharing
+
+Include buttons for users to share their itineraries or photos directly to Social Media, leveraging social engagement for organic growth.
+
+
+Partner Dashboard
+
+Develop a simple web portal for local businesses (hotels and tour operators) to manage their listings, set prices, and view bookings, starting with manual onboarding of initial partners.
+
+
+
+Dual Language Support
+
+Default Language: English.
+Language Switch: Users can toggle between Mandarin and English via a settings menu or home screen button.
+Implementation: Use the localization features of the no-code/low-code platform to manage translations for all text elements (buttons, labels, descriptions).
+Cultural Considerations:
+Ensure translations are accurate and culturally appropriate.
+
+
+Technical Details:
+Proper handling of Chinese characters with correct encoding and font support.
+Language files cached locally for offline functionality.
+
+
+Extensibility: System designed to support additional languages in the future.
+
+Development Approach.
+
+Design:
+Clean, minimalistic interface with cultural resonance.
+Optimized for mobile devices.
+
+
+
+Analytics
+
+Track user sign-ups, bookings, and engagement (e.g., itinerary creations, time spent).
+
+Scalability
+
+Flexible design for future features (e.g., real-time communication) and expansion to other destinations (e.g., Hwange, Bulawayo).
+
