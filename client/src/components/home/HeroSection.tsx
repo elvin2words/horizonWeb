@@ -24,6 +24,9 @@ const HeroSection = () => {
   // Apply transition effect
   const heroStyle = {
     backgroundImage: `url('${backgroundImages[bgIndex]}')`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
     transition: 'background-image 1.5s ease-in-out'
   };
   

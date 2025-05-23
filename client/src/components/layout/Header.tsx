@@ -47,7 +47,8 @@ export const Header = () => {
               <img 
                 src="/8FBA6A37-E5A1-4160-9099-9930B00AED5C.png" 
                 alt="Horizon Logo" 
-                className="h-10 w-10 rounded mr-2"
+                className="h-10 w-10 object-contain mr-2"
+                onError={(e) => console.error('Logo load error:', e)}
               />
               <span className="font-bold text-xl text-neutral">
                 {t("common.appName")}
