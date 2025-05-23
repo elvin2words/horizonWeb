@@ -43,7 +43,7 @@ export const Header = () => {
       <nav className="container mx-auto px-4 py-3 flex justify-between items-center">
         <div className="flex items-center">
           <Link href="/">
-            <a className="flex items-center">
+            <div className="flex items-center cursor-pointer">
               <img 
                 src="https://images.unsplash.com/photo-1533069503512-3de0b7c6f8a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" 
                 alt="Horizon Logo" 
@@ -52,7 +52,7 @@ export const Header = () => {
               <span className="font-bold text-xl text-neutral">
                 {t("common.appName")}
               </span>
-            </a>
+            </div>
           </Link>
         </div>
         
@@ -89,37 +89,37 @@ export const Header = () => {
           <ul className="space-y-3">
             <li className="py-2 border-b">
               <Link href="/">
-                <a className="block">
+                <div className="block cursor-pointer">
                   {t("common.explore")}
-                </a>
+                </div>
               </Link>
             </li>
             <li className="py-2 border-b">
               <Link href="/bookings">
-                <a className="block">
+                <div className="block cursor-pointer">
                   {t("common.bookings")}
-                </a>
+                </div>
               </Link>
             </li>
             <li className="py-2 border-b">
               <Link href="/maps">
-                <a className="block">
+                <div className="block cursor-pointer">
                   {t("common.maps")}
-                </a>
+                </div>
               </Link>
             </li>
             <li className="py-2 border-b">
               <Link href="/itinerary">
-                <a className="block">
+                <div className="block cursor-pointer">
                   {t("common.itinerary")}
-                </a>
+                </div>
               </Link>
             </li>
             <li className="py-2">
               <Link href="/safety">
-                <a className="block">
+                <div className="block cursor-pointer">
                   {t("common.safety")}
-                </a>
+                </div>
               </Link>
             </li>
           </ul>
