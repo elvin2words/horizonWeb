@@ -2,10 +2,12 @@ import {
   users, type User, type InsertUser,
   hotels, type Hotel, type InsertHotel,
   activities, type Activity, type InsertActivity,
+  flights, type Flight, type InsertFlight,
   bookings, type Booking, type InsertBooking,
   itineraries, type Itinerary, type InsertItinerary,
   maps, type Map, type InsertMap,
-  safetyInfo, type SafetyInfo, type InsertSafetyInfo
+  safetyInfo, type SafetyInfo, type InsertSafetyInfo,
+  suggestions, type Suggestion, type InsertSuggestion
 } from "@shared/schema";
 
 export interface IStorage {
@@ -30,6 +32,15 @@ export interface IStorage {
   deleteActivity(id: number): Promise<boolean>;
   getActivitiesByPartnerId(partnerId: number): Promise<Activity[]>;
   
+  // Flight methods
+  getFlights(): Promise<Flight[]>;
+  getFlight(id: number): Promise<Flight | undefined>;
+  createFlight(flight: InsertFlight): Promise<Flight>;
+  updateFlight(id: number, flight: Partial<InsertFlight>): Promise<Flight | undefined>;
+  deleteFlight(id: number): Promise<boolean>;
+  getFlightsByPartnerId(partnerId: number): Promise<Flight[]>;
+  searchFlights(origin?: string, destination?: string, departureDate?: Date): Promise<Flight[]>;
+  
   // Booking methods
   getBookings(userId: number): Promise<Booking[]>;
   getBooking(id: number): Promise<Booking | undefined>;
@@ -53,41 +64,57 @@ export interface IStorage {
   getSafetyInfo(): Promise<SafetyInfo[]>;
   getSafetyInfoByCategory(category: string): Promise<SafetyInfo[]>;
   createSafetyInfo(info: InsertSafetyInfo): Promise<SafetyInfo>;
+  
+  // Suggestion methods
+  getSuggestions(): Promise<Suggestion[]>;
+  getSuggestion(id: number): Promise<Suggestion | undefined>;
+  getUserSuggestions(userId: number): Promise<Suggestion[]>;
+  createSuggestion(suggestion: InsertSuggestion): Promise<Suggestion>;
+  updateSuggestionStatus(id: number, status: string): Promise<Suggestion | undefined>;
+  getFeaturedSuggestions(): Promise<Suggestion[]>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
   private hotels: Map<number, Hotel>;
   private activities: Map<number, Activity>;
+  private flights: Map<number, Flight>;
   private bookings: Map<number, Booking>;
   private itineraries: Map<number, Itinerary>;
   private maps: Map<number, Map>;
   private safetyInfos: Map<number, SafetyInfo>;
+  private suggestions: Map<number, Suggestion>;
   
   private currentUserId: number;
   private currentHotelId: number;
   private currentActivityId: number;
+  private currentFlightId: number;
   private currentBookingId: number;
   private currentItineraryId: number;
   private currentMapId: number;
   private currentSafetyInfoId: number;
+  private currentSuggestionId: number;
 
   constructor() {
     this.users = new Map();
     this.hotels = new Map();
     this.activities = new Map();
+    this.flights = new Map();
     this.bookings = new Map();
     this.itineraries = new Map();
     this.maps = new Map();
     this.safetyInfos = new Map();
+    this.suggestions = new Map();
     
     this.currentUserId = 1;
     this.currentHotelId = 1;
     this.currentActivityId = 1;
+    this.currentFlightId = 1;
     this.currentBookingId = 1;
     this.currentItineraryId = 1;
     this.currentMapId = 1;
     this.currentSafetyInfoId = 1;
+    this.currentSuggestionId = 1;
     
     // Initialize with sample data
     this.initializeData();
@@ -179,6 +206,68 @@ export class MemStorage implements IStorage {
     return Array.from(this.activities.values()).filter(
       activity => activity.partnerId === partnerId
     );
+  }
+  
+  // Flight methods
+  async getFlights(): Promise<Flight[]> {
+    return Array.from(this.flights.values());
+  }
+  
+  async getFlight(id: number): Promise<Flight | undefined> {
+    return this.flights.get(id);
+  }
+  
+  async createFlight(flight: InsertFlight): Promise<Flight> {
+    const id = this.currentFlightId++;
+    const newFlight: Flight = { ...flight, id };
+    this.flights.set(id, newFlight);
+    return newFlight;
+  }
+  
+  async updateFlight(id: number, flight: Partial<InsertFlight>): Promise<Flight | undefined> {
+    const existingFlight = this.flights.get(id);
+    if (!existingFlight) return undefined;
+    
+    const updatedFlight = { ...existingFlight, ...flight };
+    this.flights.set(id, updatedFlight);
+    return updatedFlight;
+  }
+  
+  async deleteFlight(id: number): Promise<boolean> {
+    return this.flights.delete(id);
+  }
+  
+  async getFlightsByPartnerId(partnerId: number): Promise<Flight[]> {
+    return Array.from(this.flights.values()).filter(
+      flight => flight.partnerId === partnerId
+    );
+  }
+  
+  async searchFlights(origin?: string, destination?: string, departureDate?: Date): Promise<Flight[]> {
+    let results = Array.from(this.flights.values());
+    
+    if (origin) {
+      results = results.filter(flight => 
+        flight.origin.toLowerCase().includes(origin.toLowerCase()) ||
+        flight.originChinese.includes(origin)
+      );
+    }
+    
+    if (destination) {
+      results = results.filter(flight => 
+        flight.destination.toLowerCase().includes(destination.toLowerCase()) ||
+        flight.destinationChinese.includes(destination)
+      );
+    }
+    
+    if (departureDate) {
+      const departureDateString = departureDate.toISOString().split('T')[0];
+      results = results.filter(flight => 
+        flight.departureDate.toISOString().split('T')[0] === departureDateString
+      );
+    }
+    
+    return results;
   }
   
   // Booking methods
@@ -290,6 +379,43 @@ export class MemStorage implements IStorage {
     const newInfo: SafetyInfo = { ...info, id };
     this.safetyInfos.set(id, newInfo);
     return newInfo;
+  }
+  
+  // Suggestion methods
+  async getSuggestions(): Promise<Suggestion[]> {
+    return Array.from(this.suggestions.values());
+  }
+  
+  async getSuggestion(id: number): Promise<Suggestion | undefined> {
+    return this.suggestions.get(id);
+  }
+  
+  async getUserSuggestions(userId: number): Promise<Suggestion[]> {
+    return Array.from(this.suggestions.values()).filter(
+      suggestion => suggestion.userId === userId
+    );
+  }
+  
+  async createSuggestion(suggestion: InsertSuggestion): Promise<Suggestion> {
+    const id = this.currentSuggestionId++;
+    const newSuggestion: Suggestion = { ...suggestion, id, createdAt: new Date() };
+    this.suggestions.set(id, newSuggestion);
+    return newSuggestion;
+  }
+  
+  async updateSuggestionStatus(id: number, status: string): Promise<Suggestion | undefined> {
+    const existingSuggestion = this.suggestions.get(id);
+    if (!existingSuggestion) return undefined;
+    
+    const updatedSuggestion = { ...existingSuggestion, status };
+    this.suggestions.set(id, updatedSuggestion);
+    return updatedSuggestion;
+  }
+  
+  async getFeaturedSuggestions(): Promise<Suggestion[]> {
+    return Array.from(this.suggestions.values()).filter(
+      suggestion => suggestion.status === "featured"
+    );
   }
   
   // Initialize sample data
