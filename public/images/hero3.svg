@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="moonlightGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#191970" />
+      <stop offset="100%" stop-color="#000033" />
+    </linearGradient>
+    <linearGradient id="waterGradient3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00008B" />
+      <stop offset="100%" stop-color="#000033" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Night sky -->
+  <rect width="1200" height="300" fill="url(#moonlightGradient)" />
+  
+  <!-- Stars -->
+  <g id="stars">
+    <circle cx="100" cy="50" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="200" cy="80" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="300" cy="30" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="400" cy="70" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="500" cy="40" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="600" cy="60" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="700" cy="20" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="800" cy="90" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="900" cy="40" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="1000" cy="70" r="2" fill="white" filter="url(#glow)" />
+    <circle cx="1100" cy="50" r="2" fill="white" filter="url(#glow)" />
+  </g>
+  
+  <!-- Mountains silhouette at night -->
+  <polygon points="0,300 200,150 400,200 600,100 800,250 1000,180 1200,300" fill="#000000" />
+  
+  <!-- Victoria Falls at night -->
+  <rect x="0" y="300" width="1200" height="300" fill="url(#waterGradient3)" />
+  
+  <!-- Moon reflection in water -->
+  <ellipse cx="900" cy="450" rx="70" ry="30" fill="white" opacity="0.3" />
+  
+  <!-- Moon -->
+  <circle cx="900" cy="80" r="50" fill="white" filter="url(#glow)" />
+  <circle cx="880" cy="70" r="15" fill="#C0C0C0" opacity="0.5" />
+  <circle cx="850" cy="90" r="10" fill="#C0C0C0" opacity="0.5" />
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87CEEB" />
+      <stop offset="100%" stop-color="#1E90FF" />
+    </linearGradient>
+    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4682B4" />
+      <stop offset="100%" stop-color="#000080" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky -->
+  <rect width="1200" height="300" fill="url(#skyGradient)" />
+  
+  <!-- Mountains -->
+  <polygon points="0,300 200,100 400,250 600,50 800,200 1000,150 1200,300" fill="#556B2F" />
+  
+  <!-- Victoria Falls -->
+  <rect x="0" y="300" width="1200" height="300" fill="url(#waterGradient)" />
+  
+  <!-- Waterfall -->
+  <g id="waterfall">
+    <path d="M200,300 Q220,350 200,400 M250,300 Q270,360 250,420 M300,300 Q320,370 300,440" stroke="white" stroke-width="5" opacity="0.7" />
+    <path d="M400,300 Q420,350 400,400 M450,300 Q470,360 450,420 M500,300 Q520,370 500,440" stroke="white" stroke-width="5" opacity="0.7" />
+    <path d="M600,300 Q620,350 600,400 M650,300 Q670,360 650,420 M700,300 Q720,370 700,440" stroke="white" stroke-width="5" opacity="0.7" />
+    <path d="M800,300 Q820,350 800,400 M850,300 Q870,360 850,420 M900,300 Q920,370 900,440" stroke="white" stroke-width="5" opacity="0.7" />
+    <path d="M1000,300 Q1020,350 1000,400 M1050,300 Q1070,360 1050,420 M1100,300 Q1120,370 1100,440" stroke="white" stroke-width="5" opacity="0.7" />
+  </g>
+  
+  <!-- Mist -->
+  <rect x="0" y="280" width="1200" height="100" fill="white" opacity="0.2" />
+  
+  <!-- Sun -->
+  <circle cx="1000" cy="100" r="50" fill="yellow" />
+  <circle cx="1000" cy="100" r="60" fill="yellow" opacity="0.3" />
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="sunsetGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF7F50" />
+      <stop offset="50%" stop-color="#FF6347" />
+      <stop offset="100%" stop-color="#8B0000" />
+    </linearGradient>
+    <linearGradient id="waterGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF4500" />
+      <stop offset="100%" stop-color="#8B0000" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Sky -->
+  <rect width="1200" height="300" fill="url(#sunsetGradient)" />
+  
+  <!-- Mountains silhouette -->
+  <polygon points="0,300 200,150 400,200 600,100 800,250 1000,180 1200,300" fill="#000000" opacity="0.7" />
+  
+  <!-- Victoria Falls at sunset -->
+  <rect x="0" y="300" width="1200" height="300" fill="url(#waterGradient2)" />
+  
+  <!-- Waterfall -->
+  <g id="waterfall">
+    <path d="M200,300 Q220,350 200,400 M250,300 Q270,360 250,420 M300,300 Q320,370 300,440" stroke="#FFD700" stroke-width="5" opacity="0.5" />
+    <path d="M400,300 Q420,350 400,400 M450,300 Q470,360 450,420 M500,300 Q520,370 500,440" stroke="#FFD700" stroke-width="5" opacity="0.5" />
+    <path d="M600,300 Q620,350 600,400 M650,300 Q670,360 650,420 M700,300 Q720,370 700,440" stroke="#FFD700" stroke-width="5" opacity="0.5" />
+    <path d="M800,300 Q820,350 800,400 M850,300 Q870,360 850,420 M900,300 Q920,370 900,440" stroke="#FFD700" stroke-width="5" opacity="0.5" />
+    <path d="M1000,300 Q1020,350 1000,400 M1050,300 Q1070,360 1050,420 M1100,300 Q1120,370 1100,440" stroke="#FFD700" stroke-width="5" opacity="0.5" />
+  </g>
+  
+  <!-- Setting sun -->
+  <circle cx="200" cy="100" r="70" fill="#FF4500" />
+  <circle cx="200" cy="100" r="80" fill="#FF4500" opacity="0.5" />
+  
+  <!-- Birds -->
+  <path d="M700,120 Q720,110 740,120 Q760,110 780,120" stroke="#000000" stroke-width="3" fill="none" />
+  <path d="M820,150 Q840,140 860,150 Q880,140 900,150" stroke="#000000" stroke-width="3" fill="none" />
+</svg>
