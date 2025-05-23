@@ -8,8 +8,8 @@ const HeroSection = () => {
   
   // Array of Victoria Falls background images for dynamic backdrop
   const backgroundImages = [
-    '/2A82A08B-0080-45D7-ADC2-575E334C8471.png',
-    '/1830EB61-A9D1-4AEF-9A5D-3FF9E7891BCD.png'
+    '2A82A08B-0080-45D7-ADC2-575E334C8471.png',
+    '1830EB61-A9D1-4AEF-9A5D-3FF9E7891BCD.png'
   ];
 
   // Change background image every 5 seconds
