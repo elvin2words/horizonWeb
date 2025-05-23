@@ -45,13 +45,9 @@ export const Header = () => {
           <Link href="/">
             <div className="flex items-center cursor-pointer">
               <img 
-                src="/8FBA6A37-E5A1-4160-9099-9930B00AED5C.png" 
+                src="/images/logo.svg" 
                 alt="Horizon Logo" 
-                className="h-10 w-10 object-cover mr-2"
-                onError={(e) => {
-                  console.error('Logo load error:', e);
-                  e.currentTarget.src = 'generated-icon.png';
-                }}
+                className="h-10 w-10 object-cover mr-2 rounded-full"
               />
               <span className="font-bold text-xl text-neutral">
                 {t("common.appName")}
