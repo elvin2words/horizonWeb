@@ -1,0 +1,46 @@
+{
+  "name": "Horizon - Victoria Falls Travel",
+  "short_name": "Horizon",
+  "theme_color": "#264653",
+  "background_color": "#F8F9FA",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "description": "Travel companion for Chinese tourists visiting Victoria Falls with dual language support",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1533069503512-3de0b7c6f8a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=192&h=192&q=80",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1533069503512-3de0b7c6f8a4?ixlib=rb-4.0.3&auto=format&fit=crop&w=512&h=512&q=80",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book Hotels & Activities",
+      "short_name": "Bookings",
+      "description": "View and book hotels and activities",
+      "url": "/bookings"
+    },
+    {
+      "name": "Offline Maps",
+      "short_name": "Maps",
+      "description": "View and download offline maps",
+      "url": "/maps"
+    },
+    {
+      "name": "Safety Information",
+      "short_name": "Safety",
+      "description": "Access safety tips and emergency contacts",
+      "url": "/safety"
+    }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["travel", "tourism", "maps"]
+}
