@@ -382,7 +382,12 @@ export default function FlightsPage() {
               </Button>
               <Button 
                 disabled={!selectedFlight}
-                onClick={() => document.querySelector('[data-value="bookings"]')?.click()}
+                onClick={() => {
+                 const element = document.querySelector('[data-value="bookings"]');
+                 if (element instanceof HTMLElement) {
+                   element.click();
+                 }
+               }}
               >
                 {t('Continue to Booking')}
               </Button>
@@ -548,7 +553,12 @@ export default function FlightsPage() {
                 </div>
               </CardContent>
               <CardFooter className="flex justify-between">
-                <Button variant="outline" onClick={() => document.querySelector('[data-value="search"]')?.click()}>
+                <Button variant="outline" onClick={() => {
+                  const element = document.querySelector('[data-value="search"]');
+                  if (element instanceof HTMLElement) {
+                    element.click();
+                  }
+                }}>
                   {t('Back to Search')}
                 </Button>
               </CardFooter>
