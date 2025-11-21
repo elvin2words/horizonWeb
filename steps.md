@@ -33,7 +33,7 @@ git config --global user.email eemazwi2@gmail.com
 git config --global user.name "Elvin Mazwimairi"
 git commit -m "InitialDesign"
 
-git remote add origin https://github.com/elvin2words/ugfms_gis.git
+git remote add origin https://github.com/elvin2words/horizon_tt.git
 git branch -M main
 git push -u origin main
 
